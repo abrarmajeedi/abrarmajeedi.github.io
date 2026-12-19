@@ -25,6 +25,26 @@
      version GitHub Pages runs cannot parse color-mix() or modern rgb() syntax. */
   --nav-bg: rgba(250, 250, 250, 0.82);
   --shadow: rgba(0, 0, 0, 0.12);
+
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Hero texture and trace. */
+  --grid-line: #e4e4e7;
+  --trace: #0d9488;
+
+  /* Venue badges and news markers: the colour carries the kind. */
+  --conf-fg: #4338ca;
+  --conf-bg: #eef2ff;
+  --conf-ring: #c7d2fe;
+  --jour-fg: #0f766e;
+  --jour-bg: #f0fdfa;
+  --jour-ring: #99f6e4;
+  --other-fg: #52525b;
+  --other-bg: #f4f4f5;
+  --other-ring: #e4e4e7;
+  --award-fg: #b45309;
+  --award-bg: #fef3c7;
 }
 
 [data-theme="dark"] {
@@ -38,6 +58,21 @@
   --border: #27272a;
   --nav-bg: rgba(9, 9, 11, 0.82);
   --shadow: rgba(0, 0, 0, 0.5);
+
+  --grid-line: #1f1f23;
+  --trace: #2dd4bf;
+
+  --conf-fg: #a5b4fc;
+  --conf-bg: rgba(129, 140, 248, 0.12);
+  --conf-ring: rgba(129, 140, 248, 0.3);
+  --jour-fg: #5eead4;
+  --jour-bg: rgba(45, 212, 191, 0.1);
+  --jour-ring: rgba(45, 212, 191, 0.28);
+  --other-fg: #a1a1aa;
+  --other-bg: #1f1f23;
+  --other-ring: #2e2e33;
+  --award-fg: #fbbf24;
+  --award-bg: rgba(251, 191, 36, 0.12);
 }
 
 /* ---------- Base ---------- */
@@ -132,10 +167,29 @@ video {
 }
 
 .nav-links {
+  position: relative;
   display: flex;
   gap: 1.1rem;
   margin-left: auto;
   flex-wrap: wrap;
+}
+
+/* Positioned by theme.js under whichever tab is current. */
+.nav-indicator {
+  position: absolute;
+  left: 0;
+  bottom: -0.55rem;
+  height: 2px;
+  width: 0;
+  opacity: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+  pointer-events: none;
+}
+
+.nav-indicator.is-ready {
+  transition: transform 450ms var(--ease-out), width 450ms var(--ease-out),
+    opacity var(--speed) ease;
 }
 
 .nav-links a {
@@ -180,11 +234,76 @@ video {
 /* ---------- Hero ---------- */
 
 .hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: 1fr 210px;
   gap: 2.25rem;
   align-items: center;
-  padding: 3.25rem 0 1.5rem;
+  padding: 3.25rem 0 3.5rem;
+}
+
+/* Graph-paper texture behind the hero, full width of the window and fading out
+   from the middle, so it reads as texture rather than a box. The deck clips
+   horizontally, so bleeding past the container cannot cause sideways scroll. */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 70% 85% at 50% 40%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 85% at 50% 40%, #000 20%, transparent 75%);
+  opacity: 0.9;
+}
+
+.hero > * {
+  position: relative;
+}
+
+.hero-trace {
+  position: absolute;
+  left: 50%;
+  bottom: 0.25rem;
+  width: 100vw;
+  max-width: none;
+  height: 56px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+
+/* `pathLength="1"` on the path makes the dash maths independent of its real
+   length: a dash of 1 is the whole line. */
+.hero-trace path {
+  fill: none;
+  stroke: var(--trace);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.55;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.js .hero-trace path {
+  stroke-dashoffset: 1;
+  animation: trace-draw 6s cubic-bezier(0.45, 0, 0.25, 1) 0.6s infinite;
+}
+
+@keyframes trace-draw {
+  0% { stroke-dashoffset: 1; opacity: 0.55; }
+  65% { stroke-dashoffset: 0; opacity: 0.55; }
+  85% { stroke-dashoffset: 0; opacity: 0.55; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
 }
 
 .hero-name {
@@ -196,23 +315,76 @@ video {
 }
 
 .hero-tagline {
-  margin: 0.4rem 0 1.25rem;
-  color: var(--muted);
-  font-size: 1rem;
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.7rem;
+  color: var(--trace);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero-name {
+  margin-bottom: 1.25rem;
+}
+
+/* A slow pulse, like a monitor's live indicator. */
+.hero-pulse {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--trace);
+}
+
+.js .hero-pulse {
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(13, 148, 136, 0); }
+}
+
+/* The ring is a conic gradient behind the photo, turning slowly. The photo sits
+   on top with a border in the page colour, which leaves a thin ring showing. */
+.hero-ring {
+  position: relative;
+  display: block;
+  border-radius: 50%;
+  padding: 4px;
+}
+
+.hero-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--accent), var(--accent-hover), transparent 62%, var(--accent));
+}
+
+.js .hero-ring::before {
+  animation: spin 10s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(1turn); }
 }
 
 .hero-photo img {
+  position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   object-position: center 30%;
   border-radius: 50%;
-  border: 1px solid var(--border);
-  transition: transform var(--speed) ease;
+  border: 4px solid var(--bg);
+  transition: transform 300ms var(--ease-out);
 }
 
-.hero-photo img:hover {
+.hero-ring:hover img {
   transform: scale(1.03);
 }
 
@@ -259,6 +431,23 @@ video {
   opacity: 0.9;
 }
 
+/* The logos arrive one after another rather than as a block. */
+.js .affiliations.stagger img {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 500ms ease, transform 500ms var(--ease-out);
+}
+
+.js .affiliations.stagger.is-visible img {
+  opacity: 0.9;
+  transform: none;
+}
+
+.js .affiliations.stagger.is-visible img:nth-child(2) { transition-delay: 90ms; }
+.js .affiliations.stagger.is-visible img:nth-child(3) { transition-delay: 180ms; }
+.js .affiliations.stagger.is-visible img:nth-child(4) { transition-delay: 270ms; }
+.js .affiliations.stagger.is-visible img:nth-child(5) { transition-delay: 360ms; }
+
 /* ---------- Sections ---------- */
 
 .section {
@@ -278,8 +467,18 @@ video {
   width: 2.25rem;
   height: 2px;
   margin-top: 0.5rem;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
   border-radius: 2px;
+}
+
+/* The accent bar grows out from the left as the heading comes into view. */
+.js .section-title.reveal::after {
+  width: 0;
+  transition: width 700ms var(--ease-out) 200ms;
+}
+
+.js .section-title.reveal.is-visible::after {
+  width: 2.25rem;
 }
 
 /* ---------- Sliding panels ---------- */
@@ -379,24 +578,113 @@ video {
   flex-direction: column;
 }
 
+/* ---------- News timeline ---------- */
+
+.timeline {
+  position: relative;
+  padding-left: 2.6rem;
+}
+
+/* The rail, teal at the newest end fading to the border colour. */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--accent-hover), var(--accent) 45%, var(--border));
+  transform-origin: top;
+}
+
 .news-item {
-  display: grid;
-  grid-template-columns: 5.75rem 1fr;
-  gap: 1rem;
-  padding: 0.7rem 0;
-  border-bottom: 1px solid var(--border);
+  position: relative;
+  padding: 0 0 1.35rem;
 }
 
 .news-item:last-child {
-  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.news-marker {
+  position: absolute;
+  left: -2.6rem;
+  top: -0.2rem;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  color: var(--other-fg);
+  background: var(--other-bg);
+
+  /* A ring in the page colour cuts the rail around each marker. */
+  box-shadow: 0 0 0 4px var(--bg), inset 0 0 0 1px var(--other-ring);
+}
+
+.news-marker .icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.news-press { color: var(--jour-fg); background: var(--jour-bg); box-shadow: 0 0 0 4px var(--bg), inset 0 0 0 1px var(--jour-ring); }
+.news-paper { color: var(--conf-fg); background: var(--conf-bg); box-shadow: 0 0 0 4px var(--bg), inset 0 0 0 1px var(--conf-ring); }
+.news-award { color: var(--award-fg); background: var(--award-bg); box-shadow: 0 0 0 4px var(--bg); }
+
+/* An untyped item has no icon, so its marker shrinks to a dot. */
+.news-note {
+  width: 0.7rem;
+  height: 0.7rem;
+  left: -2.1rem;
+  top: 0.35rem;
+  border-radius: 50%;
+  background: var(--border);
 }
 
 .news-date {
+  display: block;
+  margin-bottom: 0.2rem;
   color: var(--muted);
-  font-size: 0.85rem;
-  font-variant-numeric: tabular-nums;
-  padding-top: 0.15rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   white-space: nowrap;
+}
+
+/* The rail draws downward, then each item rises in a beat after the one above.
+   `--i` is the item's position, set inline by news.html. The timeline's own
+   fade from .reveal is switched off: the rail and items carry the entrance. */
+.js .timeline.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.js .timeline::before {
+  transform: scaleY(0);
+  transition: transform 1.2s var(--ease-out);
+}
+
+.js .timeline.is-visible::before {
+  transform: scaleY(1);
+}
+
+.js .timeline .news-item {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 500ms ease, transform 500ms var(--ease-out);
+  transition-delay: calc(120ms + var(--i, 0) * 110ms);
+}
+
+.js .timeline.is-visible .news-item {
+  opacity: 1;
+  transform: none;
+}
+
+/* Past the first few, items arrive together rather than queueing for seconds. */
+.js .timeline .news-item:nth-child(n + 7) {
+  transition-delay: 780ms;
 }
 
 .news-text {
@@ -422,13 +710,64 @@ video {
   grid-template-columns: 170px 1fr;
   gap: 1.5rem;
   align-items: start;
-  padding: 1.4rem 0;
-  border-bottom: 1px solid var(--border);
+
+  /* The row reaches past the column by its own padding, so on hover the card it
+     lifts onto lines up with the content edge rather than the text. */
+  margin: 0 -1rem;
+  padding: 1.25rem 1rem;
+  position: relative;
+  border-radius: 14px;
+  transition: background 250ms ease, box-shadow 250ms ease, transform 250ms var(--ease-out);
 }
 
-.pub:last-child {
-  border-bottom: 0;
+/* Dividers are inset lines rather than a border, which the rounded corners would
+   bend at both ends. They step aside while a row next to them is lifted. */
+.pub + .pub::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  right: 1rem;
+  height: 1px;
+  background: var(--border);
+  transition: opacity 250ms ease;
 }
+
+.pub:hover::before,
+.pub:hover + .pub::before {
+  opacity: 0;
+}
+
+.pub:hover {
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 30px var(--shadow);
+  transform: translateY(-2px);
+}
+
+.pub-media a {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+/* Venue tag. Conferences indigo, journals teal, everything else neutral. */
+.badge {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  padding: 0.22rem 0.5rem;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--other-fg);
+  background: var(--other-bg);
+  box-shadow: inset 0 0 0 1px var(--other-ring);
+}
+
+.badge-conference { color: var(--conf-fg); background: var(--conf-bg); box-shadow: inset 0 0 0 1px var(--conf-ring); }
+.badge-journal { color: var(--jour-fg); background: var(--jour-bg); box-shadow: inset 0 0 0 1px var(--jour-ring); }
 
 /* `contain`, not `cover`: these are paper figures ranging from square to 2.16:1,
    so cropping them to a common box cut the edges off. Letterboxing inside a fixed
@@ -445,13 +784,12 @@ video {
   background: #ffffff;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  transition: transform var(--speed) ease, box-shadow var(--speed) ease;
+  transition: transform 400ms var(--ease-out);
 }
 
-.pub-media a:hover img,
-.pub-media a:hover video {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px var(--shadow);
+.pub:hover .pub-media img,
+.pub:hover .pub-media video {
+  transform: scale(1.04);
 }
 
 .pub-title {
@@ -490,8 +828,36 @@ video {
 }
 
 .pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.55rem 0 0.6rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.78rem;
   font-weight: 500;
-  margin-bottom: 0.5rem;
+  transition: color var(--speed) ease, border-color var(--speed) ease, background var(--speed) ease;
+}
+
+.pill .icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.pill:hover,
+.pill:focus-visible {
+  color: var(--conf-fg);
+  border-color: var(--conf-ring);
+  background: var(--conf-bg);
 }
 
 .pub-blurb {
@@ -572,11 +938,6 @@ video {
     max-width: 260px;
   }
 
-  .news-item {
-    grid-template-columns: 1fr;
-    gap: 0.15rem;
-  }
-
   .nav-brand {
     display: none;
   }
@@ -611,5 +972,17 @@ video {
   /* Panels still swap, they just cut instead of sliding. */
   .js .panel {
     transform: none;
+  }
+
+  /* The looping hero motion stops in its finished state: a still trace, a still
+     ring, a steady dot. */
+  .js .hero-trace path,
+  .js .hero-ring::before,
+  .js .hero-pulse {
+    animation: none;
+  }
+
+  .js .hero-trace path {
+    stroke-dashoffset: 0;
   }
 }

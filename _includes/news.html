@@ -3,12 +3,17 @@
   passes `limit` and a `title`. Leaving `limit` off renders every entry.
 {%- endcomment -%}
 {%- assign news_limit = include.limit | default: site.data.news.size -%}
-<section class="section{% if include.limit %} reveal{% endif %}">
-  <h2 class="section-title">{{ include.title | default: "News and Updates" }}</h2>
+<section class="section">
+  <h2 class="section-title reveal">{{ include.title | default: "News and Updates" }}</h2>
 
-  <div class="news-list">
+  {%- comment -%}
+    A timeline: the rail draws itself in and the items rise in behind it when the
+    list comes into view. `type` in _data/news.yml picks each item's marker.
+  {%- endcomment -%}
+  <div class="news-list timeline reveal">
     {% for item in site.data.news limit: news_limit %}
-    <div class="news-item">
+    <div class="news-item" style="--i: {{ forloop.index0 }}">
+      <span class="news-marker news-{{ item.type | default: 'note' }}" aria-hidden="true">{% include icon.html name=item.type %}</span>
       <div class="news-date">{{ item.date }}</div>
       {%- comment -%}
         Links inside news text are authored as raw HTML in _data/news.yml, so the

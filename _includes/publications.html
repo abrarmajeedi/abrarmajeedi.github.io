@@ -1,5 +1,5 @@
 <section class="section">
-  <h2 class="section-title">Research</h2>
+  <h2 class="section-title reveal">Research</h2>
 
   <div class="pub-list">
     {% for pub in site.data.publications %}
@@ -34,11 +34,16 @@
       </div>
 
       <div class="pub-body">
+        {% if pub.badge %}<span class="badge badge-{{ pub.kind | default: 'preprint' }}">{{ pub.badge }}</span>{% endif %}
         <h3 class="pub-title"><a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a></h3>
         <p class="pub-authors">{{ authors }}</p>
         <p class="pub-venue"><em>{{ pub.venue }}</em> {{ pub.year }}</p>
         <p class="pub-links">
-          {% for l in pub.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% unless forloop.last %}<span class="sep">/</span>{% endunless %}{% endfor %}
+          {%- comment -%}
+            The icon follows the label, so a new link picks one up without an edit
+            here: anything not recognised gets the generic link icon.
+          {%- endcomment -%}
+          {% for l in pub.links %}{% assign lbl = l.label | downcase %}{% assign ico = "link" %}{% if lbl contains "project" %}{% assign ico = "project" %}{% elsif lbl contains "code" %}{% assign ico = "code" %}{% elsif lbl contains "paper" or lbl contains "report" %}{% assign ico = "paper" %}{% endif %}<a class="pill" href="{{ l.url }}" target="_blank" rel="noopener">{% include icon.html name=ico %}<span>{{ l.label }}</span></a>{% endfor %}
         </p>
         <p class="pub-blurb">{{ pub.blurb }}</p>
       </div>

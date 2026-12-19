@@ -261,14 +261,44 @@ arrives, since the pages after the first are lazily loaded and would otherwise l
 `.cv-page` must then set `height: auto`: those attributes apply as CSS hints, and without the
 override the page keeps its full pixel height and stretches to nearly 3x its correct size.
 
+### Visual Layer (December 2026)
+
+Added after the user found the page too plain, with the brief "no AI slop". Each direction was
+picked from three live mockups; the rejected ones are listed so they are not re-proposed.
+
+- **Hero: "Signal".** Graph-paper texture behind the hero, full window width and masked to fade
+  out from the middle. A vital-sign style trace draws along its bottom edge, holds, fades and
+  repeats, a nod to the bedside monitors and sensor time series in the research. The tagline
+  moves above the name in small teal caps beside a pulsing dot, and the photo sits in a slowly
+  turning indigo-to-teal ring. Rejected: "Editorial" (serif name on grained paper with a
+  highlighter sweep) and "Night field" (dark band over an animated dot field).
+- **Publications: refined list.** A monospace venue badge per paper, from the `badge` field,
+  coloured by `kind`: indigo for conferences, teal for journals, neutral for workshops and
+  preprints. Links are pill buttons; the icon is chosen from the label (project, code, paper or
+  report, otherwise a generic link), so new links need no template change. A row lifts onto a
+  surface card on hover and its figure zooms slightly. Dividers are inset pseudo-elements, since a
+  border on a rounded row bends at both ends. Rejected: a featured card over a grid, and topic
+  filter chips.
+- **News: timeline.** A rail runs teal into indigo with a marker per item, chosen by `type` in
+  `_data/news.yml`: press teal, paper indigo, award amber, talk neutral; an untyped item gets a
+  plain dot. The rail draws downward and the items rise in one after another. Used on both Home
+  and the News panel. Rejected: a scrolling "as covered by" strip, and a dark spotlight card for
+  the press story.
+- **Across the site.** One underline slides between nav tabs, placed by `theme.js` and only
+  animated after its first placement. Section heading bars are an indigo-to-teal gradient and
+  grow in on reveal. The affiliation logos arrive one after another. Texture stays in the hero
+  only. JetBrains Mono is the one added font, for badges and dates.
+
 ### Motion
 
-- `IntersectionObserver` fade-up on section entry, on the Home panel only. The other panels are
-  parked outside the viewport, where the observer cannot be relied on to fire as they slide in.
+- `IntersectionObserver` fade-up on section entry for the panel showing at load. A panel that
+  slides in has its sections revealed by `theme.js` directly, 220ms into the slide: it was parked
+  off-screen, so the observer never saw those sections and they would otherwise stay hidden.
 - Panel switches slide `transform` over 520ms. Nothing else about a switch is animated.
-- ~150ms transitions on link and thumbnail hover.
+- Only `transform`, `opacity` and stroke offsets animate, so the motion stays cheap on phones.
 - `scroll-behavior: smooth` for anchor nav.
-- Every animation wrapped in a `prefers-reduced-motion: reduce` guard that disables it.
+- Every animation wrapped in a `prefers-reduced-motion: reduce` guard. The looping hero motion
+  stops in its finished state: a still trace, a still ring, a steady dot.
 
 ## Two Dark-Mode Fixes
 

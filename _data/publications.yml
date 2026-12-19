@@ -2,13 +2,17 @@
 #   authors     wrap your own name in **double asterisks**
 #   url         where the title links to
 #   media.type  image | video
-#   links       rendered in order, separated by "/"
+#   badge       short venue label shown as a coloured tag
+#   kind        conference | journal | workshop | preprint (sets the tag colour)
+#   links       rendered in order as buttons; Project, Paper, Code, Report get icons
 
 - title: "DualVision: RGB–Infrared Multimodal Large Language Models for Robust Visual Reasoning"
   url: https://abrarmajeedi.github.io/dualvision/
   authors: "**Abrar Majeedi**, Zhiyuan Ruan, Ziyi Zhao, Hongcheng Wang, Jianglin Lu, Yin Li"
   venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Findings
   year: 2026
+  badge: "CVPR 2026 · Findings"
+  kind: conference
   media:
     type: image
     src: dualvision/img/main_fig_a.png
@@ -24,6 +28,8 @@
   authors: "**Abrar Majeedi**, Viswanatha Reddy Gajjala, Satya Sai Srinath Namburi GNVV, Nada Elkordi, Yin Li"
   venue: International Conference on Machine Learning (ICML)
   year: 2025
+  badge: "ICML 2025"
+  kind: conference
   media:
     type: image
     src: deep_edm/img/taken.gif
@@ -41,6 +47,8 @@
   authors: "**Abrar Majeedi**, Viswanatha Reddy Gajjala, Satya Sai Srinath Namburi GNVV, Yin Li"
   venue: European Conference on Computer Vision (ECCV)
   year: 2024
+  badge: "ECCV 2024"
+  kind: conference
   media:
     type: image
     src: images/rica2_icon.png
@@ -57,6 +65,8 @@
   authors: "**Abrar Majeedi**, Patrick Peebles, Yin Li, Ryan McAdams"
   venue: Nature - Journal of Perinatology
   year: Nov 2024
+  badge: "J. Perinatology 2024"
+  kind: journal
   media:
     type: image
     src: images/j_of_p_figure.jpg
@@ -71,6 +81,8 @@
   authors: "**Abrar Majeedi**, Ryan McAdams, Ravneet Kaur, Shubham Gupta, Harpreet Singh, Yin Li"
   venue: npj Digital Medicine
   year: June 2024
+  badge: "npj Digit. Med. 2024"
+  kind: journal
   media:
     type: image
     src: images/npj_icon.png
@@ -86,6 +98,8 @@
   authors: "**Abrar Majeedi**, Babak Naderi, Yasaman Hosseinkashi, Juhee Cho, Ruben Alvarez Martinez, Ross Cutler"
   venue: Preprint
   year: 2022
+  badge: "Preprint 2022"
+  kind: preprint
   media:
     type: image
     src: images/mlcvqa_icon.png
@@ -99,6 +113,8 @@
   authors: "Chenlin Zhang, Lin Sui, **Abrar Majeedi**, Viswanatha Reddy Gajjala, Yin Li"
   venue: EPIC @ CVPR Workshop
   year: 2022
+  badge: "EPIC @ CVPR 2022"
+  kind: workshop
   media:
     type: video
     src: images/epic_2022_video.webm

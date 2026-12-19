@@ -59,7 +59,20 @@
       current.classList.remove('is-active');
     }
     next.classList.add('is-active');
+    revealIn(next);
     return true;
+  }
+
+  // The scroll observer below cannot be trusted with a panel that has just come
+  // in: it was parked off-screen, so its sections never intersected and would
+  // stay hidden. Reveal them directly instead, a beat after the slide starts so
+  // the entrance plays as the panel arrives rather than off to the side.
+  function revealIn(panel) {
+    setTimeout(function () {
+      [].forEach.call(panel.querySelectorAll('.reveal'), function (el) {
+        el.classList.add('is-visible');
+      });
+    }, 220);
   }
 
   // For browsers without `overflow: clip`, where the deck falls back to
@@ -96,10 +109,34 @@
       if (link.getAttribute('href') === hash) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
+    placeIndicator();
   }
 
-  // About and Research are sections of the Home panel rather than panels of their
-  // own, so with Home showing this is a plain scroll and the deck never moves.
+  // The underline under the current tab. One element that moves between tabs,
+  // rather than one per tab, so it slides across the way the page does.
+  var indicator = document.querySelector('.nav-indicator');
+
+  function placeIndicator() {
+    if (!indicator) return;
+    var current = document.querySelector('.nav-links a[aria-current]');
+    if (!current) { indicator.style.opacity = '0'; return; }
+    indicator.style.opacity = '1';
+    indicator.style.width = current.offsetWidth + 'px';
+    indicator.style.transform = 'translateX(' + current.offsetLeft + 'px)';
+
+    // Only animate moves after the first placement, so the page does not open
+    // with the underline sweeping in from the left edge.
+    if (!indicator.classList.contains('is-ready')) {
+      requestAnimationFrame(function () { indicator.classList.add('is-ready'); });
+    }
+  }
+
+  // The tabs change width when the web font arrives and wrap on narrow screens.
+  window.addEventListener('resize', placeIndicator);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeIndicator);
+
+  // A link into the panel already showing is a plain scroll and the deck never
+  // moves; anything else slides its panel in first.
   function goTo(hash, instant) {
     if (!hash || hash === '#') return false;
     var target = document.querySelector(hash);

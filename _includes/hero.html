@@ -1,7 +1,7 @@
 <section id="about" class="hero reveal">
   <div class="hero-text">
+    <p class="hero-tagline"><span class="hero-pulse" aria-hidden="true"></span>{{ site.tagline }}</p>
     <h1 class="hero-name">{{ site.title }}</h1>
-    <p class="hero-tagline">{{ site.tagline }}</p>
 
     <!-- Bio. Edit these two paragraphs directly. -->
     <p>
@@ -28,13 +28,22 @@
   </div>
 
   <div class="hero-photo">
-    <a href="{{ '/images/abrar_headshot.png' | relative_url }}" target="_blank" rel="noopener">
+    <a class="hero-ring" href="{{ '/images/abrar_headshot.png' | relative_url }}" target="_blank" rel="noopener">
       <img src="{{ '/images/abrar_headshot.png' | relative_url }}" alt="Abrar Majeedi">
     </a>
   </div>
+
+  {%- comment -%}
+    A vital-sign style trace drawn along the bottom of the hero: a nod to the
+    bedside monitors and sensor time series the research works with. Purely
+    decorative, and static for anyone who prefers reduced motion.
+  {%- endcomment -%}
+  <svg class="hero-trace" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path pathLength="1" d="M0 40 L120 40 L135 40 L142 30 L150 40 L170 40 L178 8 L188 56 L196 40 L260 40 L275 34 L290 40 L410 40 L418 30 L426 40 L446 40 L454 6 L464 56 L472 40 L540 40 L556 33 L572 40 L690 40 L698 30 L706 40 L726 40 L734 8 L744 56 L752 40 L820 40 L836 34 L852 40 L1000 40"></path>
+  </svg>
 </section>
 
-<div class="affiliations reveal">
+<div class="affiliations reveal stagger">
   {% for a in site.affiliations %}
   <img src="{{ a.image | relative_url }}" alt="{{ a.name }}" style="height:{{ a.height }}px">
   {% endfor %}
