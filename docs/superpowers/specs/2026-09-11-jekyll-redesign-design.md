@@ -267,10 +267,10 @@ Added after the user found the page too plain, with the brief "no AI slop". Each
 picked from three live mockups; the rejected ones are listed so they are not re-proposed.
 
 - **Hero: "Signal".** Graph-paper texture behind the hero, full window width and masked to fade
-  out from the middle. A vital-sign style trace draws along its bottom edge, holds, fades and
-  repeats, a nod to the bedside monitors and sensor time series in the research. The tagline
+  out from the middle. The tagline
   moves above the name in small teal caps beside a pulsing dot, and the photo sits in a slowly
-  turning indigo-to-teal ring. Rejected: "Editorial" (serif name on grained paper with a
+  turning indigo-to-teal ring. A vital-sign trace drawn along the bottom edge was tried and
+  removed at the user's request. Rejected: "Editorial" (serif name on grained paper with a
   highlighter sweep) and "Night field" (dark band over an animated dot field).
 - **Publications: refined list.** A monospace venue badge per paper, from the `badge` field,
   coloured by `kind`: indigo for conferences, teal for journals, neutral for workshops and
@@ -295,10 +295,10 @@ picked from three live mockups; the rejected ones are listed so they are not re-
   slides in has its sections revealed by `theme.js` directly, 220ms into the slide: it was parked
   off-screen, so the observer never saw those sections and they would otherwise stay hidden.
 - Panel switches slide `transform` over 520ms. Nothing else about a switch is animated.
-- Only `transform`, `opacity` and stroke offsets animate, so the motion stays cheap on phones.
+- Only `transform` and `opacity` animate, so the motion stays cheap on phones.
 - `scroll-behavior: smooth` for anchor nav.
 - Every animation wrapped in a `prefers-reduced-motion: reduce` guard. The looping hero motion
-  stops in its finished state: a still trace, a still ring, a steady dot.
+  stops in its finished state: a still ring and a steady dot.
 
 ## Two Dark-Mode Fixes
 
