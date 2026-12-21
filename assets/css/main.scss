@@ -101,6 +101,18 @@ body {
 
 p {
   margin: 0 0 0.9rem;
+  text-wrap: pretty;
+}
+
+/* Headings break into even lines rather than leaving one word stranded. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  background: rgba(79, 70, 229, 0.18);
 }
 
 a {
@@ -112,6 +124,25 @@ a {
 a:hover,
 a:focus-visible {
   color: var(--accent-hover);
+}
+
+/* Links inside running text draw an underline in from the left on hover. Nav,
+   icon links and buttons are left out; they have their own hover states. */
+.hero-text p:not(.hero-links) a,
+.news-text a,
+.pub-authors a,
+.cv-actions a,
+.news-more a {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  transition: background-size 300ms var(--ease-out), color var(--speed) ease;
+}
+
+.hero-text p:not(.hero-links) a:hover,
+.news-text a:hover,
+.pub-authors a:hover,
+.cv-actions a:hover,
+.news-more a:hover {
+  background-size: 100% 1px;
 }
 
 img,
@@ -229,6 +260,15 @@ video {
 
 [data-theme="dark"] .icon-moon {
   display: block;
+}
+
+/* The icon that appears turns in, so the switch reads as a change of state. */
+.theme-toggle svg {
+  animation: icon-in 450ms var(--ease-out);
+}
+
+@keyframes icon-in {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.6); }
 }
 
 /* ---------- Hero ---------- */
@@ -385,12 +425,19 @@ video {
      themes to stay legible. */
   background: #ffffff;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 10px 30px rgba(24, 24, 27, 0.05);
 }
 
 .affiliations img {
   width: auto;
   opacity: 0.9;
+  transition: transform 300ms var(--ease-out), opacity 300ms ease;
+}
+
+.affiliations img:hover {
+  opacity: 1;
+  transform: translateY(-2px);
 }
 
 /* The logos arrive one after another rather than as a block. */
@@ -410,6 +457,12 @@ video {
 .js .affiliations.stagger.is-visible img:nth-child(4) { transition-delay: 270ms; }
 .js .affiliations.stagger.is-visible img:nth-child(5) { transition-delay: 360ms; }
 
+.js .affiliations.stagger.is-visible img:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  transition-delay: 0s;
+}
+
 /* ---------- Sections ---------- */
 
 .section {
@@ -417,10 +470,10 @@ video {
 }
 
 .section-title {
-  margin: 0 0 1.25rem;
-  font-size: 1.35rem;
+  margin: 0 0 1.4rem;
+  font-size: 1.5rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 .section-title::after {
