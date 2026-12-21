@@ -29,8 +29,7 @@
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  /* Hero texture and tagline. */
-  --grid-line: #e4e4e7;
+  /* Hero tagline. */
   --tagline: #0d9488;
 
   /* Venue badges and news markers: the colour carries the kind. */
@@ -59,7 +58,6 @@
   --nav-bg: rgba(9, 9, 11, 0.82);
   --shadow: rgba(0, 0, 0, 0.5);
 
-  --grid-line: #1f1f23;
   --tagline: #2dd4bf;
 
   --conf-fg: #a5b4fc;
@@ -274,38 +272,11 @@ video {
 /* ---------- Hero ---------- */
 
 .hero {
-  position: relative;
-  isolation: isolate;
   display: grid;
   grid-template-columns: 1fr 210px;
   gap: 2.25rem;
   align-items: center;
   padding: 3.25rem 0 1.5rem;
-}
-
-/* Graph-paper texture behind the hero, full width of the window and fading out
-   from the middle, so it reads as texture rather than a box. The deck clips
-   horizontally, so bleeding past the container cannot cause sideways scroll. */
-.hero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 24px 24px;
-  background-position: center top;
-  -webkit-mask-image: radial-gradient(ellipse 70% 85% at 50% 40%, #000 20%, transparent 75%);
-  mask-image: radial-gradient(ellipse 70% 85% at 50% 40%, #000 20%, transparent 75%);
-  opacity: 0.9;
-}
-
-.hero > * {
-  position: relative;
 }
 
 .hero-name {

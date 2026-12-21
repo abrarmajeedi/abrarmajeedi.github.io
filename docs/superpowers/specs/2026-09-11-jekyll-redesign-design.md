@@ -266,11 +266,11 @@ override the page keeps its full pixel height and stretches to nearly 3x its cor
 Added after the user found the page too plain, with the brief "no AI slop". Each direction was
 picked from three live mockups; the rejected ones are listed so they are not re-proposed.
 
-- **Hero: "Signal".** Graph-paper texture behind the hero, full window width and masked to fade
-  out from the middle. The tagline
+- **Hero: "Signal".** The tagline
   moves above the name in small teal caps beside a pulsing dot, and the photo sits in a slowly
   turning indigo-to-teal ring. A vital-sign trace drawn along the bottom edge was tried and
-  removed at the user's request. Rejected: "Editorial" (serif name on grained paper with a
+  removed at the user's request. So was a graph-paper texture behind the hero,
+  which the user found made the bio hard to read. Rejected: "Editorial" (serif name on grained paper with a
   highlighter sweep) and "Night field" (dark band over an animated dot field).
 - **Publications: refined list.** A monospace venue badge per paper, from the `badge` field,
   coloured by `kind`: indigo for conferences, teal for journals, neutral for workshops and
@@ -286,8 +286,7 @@ picked from three live mockups; the rejected ones are listed so they are not re-
   the press story.
 - **Across the site.** One underline slides between nav tabs, placed by `theme.js` and only
   animated after its first placement. Section heading bars are an indigo-to-teal gradient and
-  grow in on reveal. The affiliation logos arrive one after another. Texture stays in the hero
-  only. JetBrains Mono is the one added font, for badges and dates.
+  grow in on reveal. The affiliation logos arrive one after another. JetBrains Mono is the one added font, for badges and dates.
 
 ### Motion
 
