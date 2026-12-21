@@ -22,13 +22,15 @@ links:
     icon: linkedin
     url: https://www.linkedin.com/in/abrarmajeedi/
 
+# Logos under the bio. `height` is in pixels and set per logo by eye, so the
+# emblem and the wordmarks carry the same visual weight.
 affiliations:
   - name: Health AI
-    image: images/logos/healthAi.png
-    height: 76
+    image: images/logos/healthAi.webp
+    height: 62
   - name: University of Wisconsin-Madison
-    image: images/logos/uw-logo.png
-    height: 40
+    image: images/logos/uw-logo.webp
+    height: 46
   - name: Amazon
     image: images/logos/amazon.png
     height: 34

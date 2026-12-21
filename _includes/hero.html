@@ -34,8 +34,14 @@
   </div>
 </section>
 
+{%- comment -%}
+  One equal cell per logo, so the strip reads as an even row whatever each
+  file's proportions. `height` in _config.yml is set by eye for each logo,
+  not to a shared value: a square emblem and a long wordmark only look the
+  same size at very different heights.
+{%- endcomment -%}
 <div class="affiliations reveal stagger">
   {% for a in site.affiliations %}
-  <img src="{{ a.image | relative_url }}" alt="{{ a.name }}" style="height:{{ a.height }}px">
+  <div class="logo"><img src="{{ a.image | relative_url }}" alt="{{ a.name }}" style="height:{{ a.height }}px"></div>
   {% endfor %}
 </div>
