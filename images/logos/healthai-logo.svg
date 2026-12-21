@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 4.5 230 53" id="logo">
+  <defs>
+    <linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+    <linearGradient id="gAI" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+  </defs>
+  <path d="M32 54 C 32 54 7 39 7 22 C 7 13.5 13.5 8 21 8 C 26 8 30 11 32 15 C 34 11 38 8 43 8 C 50.5 8 57 13.5 57 22 C 57 39 32 54 32 54 Z" fill="none" stroke="url(#gCyan)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M25 20 L36 26 M25 20 L31 42" stroke="#0ea5e9" stroke-width="1.6" stroke-dasharray="2 2.4" fill="none"/>
+  <path d="M2 31 H 20 L 25 20 L 31 42 L 36 26 L 39 31 H 62" fill="none" stroke="#0b2545" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#fff" stroke="#0b2545" stroke-width="2.4"><circle cx="25" cy="20" r="3.6"/><circle cx="31" cy="42" r="3.6"/><circle cx="36" cy="26" r="3.6"/></g>
+  <text x="74" y="44" font-family="Inter, sans-serif" font-size="34" font-weight="700" fill="#0b2545" letter-spacing="-0.5">Health</text>
+  <text x="192" y="44" font-family="Inter, sans-serif" font-size="34" font-weight="800" fill="url(#gAI)">AI</text>
+</svg>
